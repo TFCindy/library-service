@@ -49,4 +49,15 @@ public class LibraryServiceTest {
         boolean result = service.borrowBook("M001", "ISBN001");
         assertFalse("Should reject - member already has 3 books", result);
     }
+
+        @Test
+    public void testBorrowBook_RejectWhenNoAvailableCopies() {
+        // Borrow the only copy
+        service.borrowBook("M001", "ISBN002");
+        assertEquals(0, book2.getAvailableCopies());
+        
+        // Try to borrow same book with another member
+        boolean result = service.borrowBook("M002", "ISBN002");
+        assertFalse("Should reject - no available copies", result);
+    }
 }

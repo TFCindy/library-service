@@ -131,4 +131,29 @@ public class LibraryServiceTest {
     public static void afterClass() {
         System.out.println("\n=== test suite finished ===");
     }
+        @Test
+    public void testSequence_BorrowLastCopy_Return_SecondMemberBorrows() {
+        // Assertion 1: Member1 borrows the last copy
+        boolean result1 = service.borrowBook("M001", "ISBN002");
+        assertTrue("Member1 should borrow the last copy", result1);
+        assertEquals("Book2 should have 0 copies left", 0, book2.getAvailableCopies());
+        assertTrue("Member1 should have ISBN002", member1.getBorrowedIsbns().contains("ISBN002"));
+        
+        // Assertion 2: Member2 fails to borrow
+        boolean result2 = service.borrowBook("M002", "ISBN002");
+        assertFalse("Member2 should fail to borrow - no copies", result2);
+        assertFalse("Member2 should not have ISBN002", member2.getBorrowedIsbns().contains("ISBN002"));
+        
+        // Assertion 3: Member1 returns successfully
+        boolean result3 = service.returnBook("M001", "ISBN002");
+        assertTrue("Member1 should return successfully", result3);
+        assertEquals("Book2 should have 1 copy available", 1, book2.getAvailableCopies());
+        assertFalse("Member1 should no longer have ISBN002", member1.getBorrowedIsbns().contains("ISBN002"));
+        
+        // Assertion 4: Member2 now succeeds
+        boolean result4 = service.borrowBook("M002", "ISBN002");
+        assertTrue("Member2 should now succeed", result4);
+        assertEquals("Book2 should have 0 copies left", 0, book2.getAvailableCopies());
+        assertTrue("Member2 should have ISBN002", member2.getBorrowedIsbns().contains("ISBN002"));
+    }
 }

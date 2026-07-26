@@ -1,0 +1,35 @@
+package com.library;
+
+import com.library.domain.Book;
+import com.library.domain.Member;
+import com.library.service.LibraryService;
+
+import org.junit.*;
+import static org.junit.Assert.*;
+
+public class LibraryServiceTest {
+    private LibraryService service;
+    private Book book1;
+    private Book book2;
+    private Book book3;
+    private Member member1;
+    private Member member2;
+    
+    @Before
+    public void setUp() {
+        service = new LibraryService();
+        book1 = new Book("ISBN001", "Java Programming", 3);
+        book2 = new Book("ISBN002", "Python Basics", 1);
+        book3 = new Book("ISBN003", "C++ Programming", 5);
+        member1 = new Member("M001", "Alice");
+        member2 = new Member("M002", "Bob");
+        
+        service.addBook(book1);
+        service.addBook(book2);
+        service.addBook(book3);
+        service.addMember(member1);
+        service.addMember(member2);
+    }
+    
+    // Tests will be added one by one
+}

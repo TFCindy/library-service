@@ -17,31 +17,31 @@ public class LibraryService {
         members.put(member.getMemberId(), member);
     }
     
-    public boolean borrowBook(String memberId, String isbn) {
-    Member member = members.get(memberId);
-    Book book = books.get(isbn);
-    
-    if (member == null || book == null) {
-        return false;
+      public boolean borrowBook(String memberId, String isbn) {
+        Member member = members.get(memberId);
+        Book book = books.get(isbn);
+        
+        if (member == null || book == null) {
+            return false;
+        }
+        
+        if (member.getBorrowedIsbns().size() >= 3) {
+            return false;
+        }
+        
+        if (member.getBorrowedIsbns().contains(isbn)) {
+            return false;
+        }
+        
+        if (book.getAvailableCopies() <= 0) {
+            return false;
+        }
+        
+        // RESTORED
+        member.getBorrowedIsbns().add(isbn);
+        book.setAvailableCopies(book.getAvailableCopies() - 1);
+        return true;
     }
-    
-    if (member.getBorrowedIsbns().size() >= 3) {
-        return false;
-    }
-    
-    if (member.getBorrowedIsbns().contains(isbn)) {
-        return false;
-    }
-    
-    if (book.getAvailableCopies() <= 0) {
-        return false;
-    }
-    
-    // BROKEN - Commented out for testing failures
-    // member.getBorrowedIsbns().add(isbn);
-    // book.setAvailableCopies(book.getAvailableCopies() - 1);
-    return false; // Changed from true to false
-}
     
     public boolean returnBook(String memberId, String isbn) {
         Member member = members.get(memberId);

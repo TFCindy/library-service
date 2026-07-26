@@ -70,4 +70,19 @@ public class LibraryServiceTest {
         boolean result = service.borrowBook("M001", "ISBN001");
         assertFalse("Should reject - cannot borrow duplicate", result);
     }
+        @Test
+    public void testBorrowBook_ChangesBothMemberAndBookState() {
+        // Initial state
+        assertEquals(0, member1.getBorrowedIsbns().size());
+        assertEquals(3, book1.getAvailableCopies());
+        
+        // Perform borrow
+        boolean result = service.borrowBook("M001", "ISBN001");
+        assertTrue(result);
+        
+        // Assert both changes
+        assertEquals("Member list should contain 1 book", 1, member1.getBorrowedIsbns().size());
+        assertTrue("Member list should contain ISBN001", member1.getBorrowedIsbns().contains("ISBN001"));
+        assertEquals("Book available copies should decrease", 2, book1.getAvailableCopies());
+    }
 }

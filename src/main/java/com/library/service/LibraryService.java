@@ -1,13 +1,11 @@
 package com.library.service;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import com.library.domain.Book;
 import com.library.domain.Member;
 
+import java.util.*;
+
 public class LibraryService {
-   
     private Map<String, Book> books = new HashMap<>();
     private Map<String, Member> members = new HashMap<>();
     
@@ -19,13 +17,46 @@ public class LibraryService {
         members.put(member.getMemberId(), member);
     }
     
-    // Service methods will be added next
     public boolean borrowBook(String memberId, String isbn) {
-        return false; // Temporary placeholder
+        Member member = members.get(memberId);
+        Book book = books.get(isbn);
+        
+        if (member == null || book == null) {
+            return false;
+        }
+        
+        if (member.getBorrowedIsbns().size() >= 3) {
+            return false;
+        }
+        
+        if (member.getBorrowedIsbns().contains(isbn)) {
+            return false;
+        }
+        
+        if (book.getAvailableCopies() <= 0) {
+            return false;
+        }
+        
+        member.getBorrowedIsbns().add(isbn);
+        book.setAvailableCopies(book.getAvailableCopies() - 1);
+        return true;
     }
     
     public boolean returnBook(String memberId, String isbn) {
-        return false; // Temporary placeholder
+        Member member = members.get(memberId);
+        Book book = books.get(isbn);
+        
+        if (member == null || book == null) {
+            return false;
+        }
+        
+        if (!member.getBorrowedIsbns().contains(isbn)) {
+            return false;
+        }
+        
+        member.getBorrowedIsbns().remove(isbn);
+        book.setAvailableCopies(book.getAvailableCopies() + 1);
+        return true;
     }
     
     public Map<String, Book> getBooks() {

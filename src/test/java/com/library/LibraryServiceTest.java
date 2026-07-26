@@ -97,4 +97,17 @@ public class LibraryServiceTest {
         assertTrue("Should succeed - member has 2 books", result);
         assertEquals(3, member1.getBorrowedIsbns().size());
     }
+        @Test
+    public void testBorrowBook_MemberWith3BooksCannotBorrow() {
+        // Get member to 3 books
+        service.borrowBook("M001", "ISBN001");
+        service.borrowBook("M001", "ISBN002");
+        service.borrowBook("M001", "ISBN003");
+        assertEquals(3, member1.getBorrowedIsbns().size());
+        
+        // Try to borrow 4th
+        boolean result = service.borrowBook("M001", "ISBN001");
+        assertFalse("Should fail - member has 3 books", result);
+        assertEquals(3, member1.getBorrowedIsbns().size());
+    }
 }

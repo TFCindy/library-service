@@ -60,4 +60,14 @@ public class LibraryServiceTest {
         boolean result = service.borrowBook("M002", "ISBN002");
         assertFalse("Should reject - no available copies", result);
     }
+        @Test
+    public void testBorrowBook_RejectWhenBorrowingDuplicateBook() {
+        // First borrow
+        service.borrowBook("M001", "ISBN001");
+        assertEquals(1, member1.getBorrowedIsbns().size());
+        
+        // Try to borrow same book again
+        boolean result = service.borrowBook("M001", "ISBN001");
+        assertFalse("Should reject - cannot borrow duplicate", result);
+    }
 }

@@ -110,4 +110,25 @@ public class LibraryServiceTest {
         assertFalse("Should fail - member has 3 books", result);
         assertEquals(3, member1.getBorrowedIsbns().size());
     }
+        @After
+    public void printState() {
+        System.out.println("\n=== Library State After Test ===");
+        System.out.println("Books:");
+        for (Book b : service.getBooks().values()) {
+            System.out.println("  " + b.getTitle() + ": " + b.getAvailableCopies() + "/" + b.getTotalCopies());
+        }
+        System.out.println("Members:");
+        for (Member m : service.getMembers().values()) {
+            System.out.println("  " + m.getName() + ": " + m.getBorrowedIsbns().size() + " books");
+            for (String isbn : m.getBorrowedIsbns()) {
+                System.out.println("    - " + isbn);
+            }
+        }
+        System.out.println("================================");
+    }
+    
+    @AfterClass
+    public static void afterClass() {
+        System.out.println("\n=== test suite finished ===");
+    }
 }

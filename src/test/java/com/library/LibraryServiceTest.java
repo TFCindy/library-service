@@ -156,4 +156,11 @@ public class LibraryServiceTest {
         assertEquals("Book2 should have 0 copies left", 0, book2.getAvailableCopies());
         assertTrue("Member2 should have ISBN002", member2.getBorrowedIsbns().contains("ISBN002"));
     }
+
+        @Test
+    public void testReturnBook_MemberDoesNotHaveBook_ReturnsFalse() {
+        boolean result = service.returnBook("M001", "ISBN001");
+        assertFalse("Should return false - member doesn't have this book", result);
+        assertEquals("Book availability should remain 3", 3, book1.getAvailableCopies());
+    }
 }

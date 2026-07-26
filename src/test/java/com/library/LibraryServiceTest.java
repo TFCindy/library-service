@@ -32,4 +32,9 @@ public class LibraryServiceTest {
     }
     
     // Tests will be added one by one
+        @Test
+    public void testBorrowBook_SuccessfulBorrow_ReturnsTrue() {
+        boolean result = service.borrowBook("M001", "ISBN001");
+        assertTrue("Borrow should succeed", result);
+    }
 }
